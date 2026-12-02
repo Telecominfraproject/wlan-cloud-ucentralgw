@@ -127,8 +127,9 @@ How long should te gateway wait between running its queue.
 
 ### IP to Country Parameters
 The controller has the ability to find the location of the IP of each Access Points. This uses an external IP location service. Currently,
-the controller supports 3 services. Please note that these services will require to obtain an API key or token, and these may cause you to incur 
+the controller supports 4 services. Please note that these services will require to obtain an API key or token, except for internetdata, where the key is optional, and these may cause you to incur 
 additional fees. Here is the list of the services supported:
+- internetdata: internetdata.io
 - ip2location: ip2location.com
 - ipdata: ipdata.co
 - ipinfo: ipinfo.io
@@ -138,9 +139,11 @@ iptocountry.default = US
 iptocountry.provider = ipinfo
 #iptocountry.provider = ipdata
 #iptocountry.provider = ip2location
+#iptocountry.provider = internetdata
 iptocountry.ipinfo.token =
 iptocountry.ipdata.apikey =
 iptocountry.ip2location.apikey =
+iptocountry.internetdata.apikey =
 ```
 
 #### iptocountry.default
@@ -148,6 +151,11 @@ This is the country code to be used if no information can be found at one of the
 
 #### iptocountry.provider
 You must select onf of the possible services and the fill the appropriate token or api key parameter.
+
+#### iptocountry.internetdata.apikey
+Optional. The `internetdata` provider looks up the country without a key, and sends this one if you set it. Keys come from
+[app.internetdata.io](https://app.internetdata.io). See the [terms](https://internetdata.io/terms) and
+[privacy policy](https://internetdata.io/privacy).
 
 ### Provisioning link
 This parameter tells the controller how to behave when it receives a request from a device for the first time. In this case, we tell
