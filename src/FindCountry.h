@@ -113,6 +113,40 @@ namespace OpenWifi {
 		std::string Key_;
 	};
 
+	class IP2LocationIO : public IPToCountryProvider {
+	  public:
+		static std::string Name() { return "ip2locationio"; }
+		inline bool Init() override {
+			//	The API key is optional: without one, IP2Location.io allows 1,000 queries per day.
+			Key_ = MicroServiceConfigGetString("iptocountry.ip2locationio.apikey", "");
+			return true;
+		}
+
+		[[nodiscard]] inline Poco::URI URI(const std::string &IPAddress) override {
+			Poco::URI U("https://api.ip2location.io");
+			U.setPath("/");
+			U.addQueryParameter("ip", IPAddress);
+			if (!Key_.empty()) {
+				U.addQueryParameter("key", Key_);
+			}
+			return U;
+		}
+
+		inline std::string Country(const std::string &Response) override {
+			try {
+				nlohmann::json IPInfo = nlohmann::json::parse(Response);
+				if (IPInfo.contains("country_code") && IPInfo["country_code"].is_string()) {
+					return IPInfo["country_code"];
+				}
+			} catch (...) {
+			}
+			return "";
+		}
+
+	  private:
+		std::string Key_;
+	};
+
 	template <typename BaseClass, typename T, typename... Args>
 	std::unique_ptr<BaseClass> IPLocationProvider(const std::string &RequestProvider) {
 		if (T::Name() == RequestProvider) {
@@ -136,8 +170,8 @@ namespace OpenWifi {
 			poco_notice(Logger(), "Starting...");
 			ProviderName_ = MicroServiceConfigGetString("iptocountry.provider", "");
 			if (!ProviderName_.empty()) {
-				Provider_ = IPLocationProvider<IPToCountryProvider, IPInfo, IPData, IP2Location>(
-					ProviderName_);
+				Provider_ = IPLocationProvider<IPToCountryProvider, IPInfo, IPData, IP2Location,
+											   IP2LocationIO>(ProviderName_);
 				if (Provider_ != nullptr) {
 					Enabled_ = Provider_->Init();
 				}
