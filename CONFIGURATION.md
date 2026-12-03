@@ -127,9 +127,10 @@ How long should te gateway wait between running its queue.
 
 ### IP to Country Parameters
 The controller has the ability to find the location of the IP of each Access Points. This uses an external IP location service. Currently,
-the controller supports 3 services. Please note that these services will require to obtain an API key or token, and these may cause you to incur 
+the controller supports 4 services. Please note that most of these services will require to obtain an API key or token, and these may cause you to incur 
 additional fees. Here is the list of the services supported:
-- ip2location: ip2location.com
+- ip2location: ip2location.com (IP2Location web service)
+- ip2locationio: ip2location.io (the API key is optional: without one, 1,000 queries per day are allowed; a free key raises this to 50K per month, and free use requires attribution to IP2Location.io)
 - ipdata: ipdata.co
 - ipinfo: ipinfo.io
 
@@ -138,9 +139,11 @@ iptocountry.default = US
 iptocountry.provider = ipinfo
 #iptocountry.provider = ipdata
 #iptocountry.provider = ip2location
+#iptocountry.provider = ip2locationio
 iptocountry.ipinfo.token =
 iptocountry.ipdata.apikey =
 iptocountry.ip2location.apikey =
+iptocountry.ip2locationio.apikey =
 ```
 
 #### iptocountry.default
